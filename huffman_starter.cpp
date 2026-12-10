@@ -54,7 +54,30 @@ string onlyBits(const string& s) { string b; for (char c : s) if (c == '0' || c 
 // (see "Your answer" in the handout). Reuse your earlier helpers - later steps
 // are built from earlier ones. Be ready to explain WHY you chose each structure.
 
-string solveStep1()  { /* s1_text.txt            */ return ""; }
+string solveStep1()  { 
+    string text = readFile("s1_text.txt");
+    unordered_map<char, int> count;
+    
+    for (char c : text) {
+        count[c] += 1;   
+    }
+    
+    vector<pair<char, int>> count2(count.begin(), count.end());
+    
+    sort(count2.begin(), count2.end(), [](const auto& a, const auto& b) {
+        if (a.second != b.second) {
+            return a.second > b.second; 
+        }
+        return a.first < b.first;    
+    });
+
+    string result = "";
+    for (int i = 0; i < count2.size(); i++) {
+        result += count2[i].first;   
+    }
+    
+    return result;
+}
 string solveStep2()  { /* s2_table.txt           */ return ""; }
 string solveStep3()  { /* clue1_codebook.txt     */ return ""; }
 string solveStep4()  { /* s4_queue.txt           */ return ""; }
