@@ -184,7 +184,7 @@ string solveStep5() {
         int freq;
         Huffnode* left;
         Huffnode* right;
-    }
+    };
 }
 
 string solveStep6() { /* clue2_frequency_scroll.txt (in clue2.zip) */ return ""; }
